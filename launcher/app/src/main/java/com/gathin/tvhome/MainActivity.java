@@ -867,6 +867,8 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             libraryFromTopBar = true;   // closing it goes back to this button, not to the pill after the last row
         });
         btnLibraryTop.setVisibility(cfg.libraryButton && cfg.appLibrary ? View.VISIBLE : View.GONE);
+        View btnCast = findViewById(R.id.btnCast);
+        btnCast.setOnClickListener(v -> openCast());
         addTopBarApps(cfg.topBarApps, cfg.launchActions);
         iconOnlyButtons = cfg.iconOnlyButtons;
         topMenu = cfg.topMenu;
@@ -937,9 +939,10 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         btnSettings.setOnKeyListener(pillKeys);
         btnReorder.setOnKeyListener(pillKeys);
         btnLibraryTop.setOnKeyListener(pillKeys);
+        btnCast.setOnKeyListener(pillKeys);
         for (View button : topAppButtons) button.setOnKeyListener(pillKeys);
         if (advancedEffects) {
-            List<View> pills = new ArrayList<>(Arrays.asList(btnInputs, btnWifi, btnVpn, btnReorder, btnLibraryTop, btnSettings));
+            List<View> pills = new ArrayList<>(Arrays.asList(btnInputs, btnWifi, btnVpn, btnReorder, btnLibraryTop, btnCast, btnSettings));
             pills.addAll(topAppButtons);
             for (View button : pills) {
                 button.setOnFocusChangeListener((view, focused) -> view.animate()
@@ -3246,6 +3249,28 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
 
 
     /** Every settings entry shares the standard intent and the vendor fallback (SystemSettings). */
+    /** meiryo: the Cast pill opens whatever cast/mirroring receiver the set has:
+     *  the system cast panel first, then known receiver apps, then Settings. */
+    private void openCast() {
+        if (tryOpen(new Intent("android.settings.CAST_SETTINGS"))) return;
+        if (tryOpen(new Intent("android.settings.WIFI_DISPLAY_SETTINGS"))) return;
+        String[] receivers = {"com.ionitech.airscreen", "com.mediatek.wfd", "com.waxrain.airplaydmr"};
+        for (String pkg : receivers) {
+            Intent launch = getPackageManager().getLaunchIntentForPackage(pkg);
+            if (launch != null) {
+                open(launch);
+                return;
+            }
+        }
+        open(systemIntent(Settings.ACTION_SETTINGS));
+    }
+
+    private boolean tryOpen(Intent i) {
+        if (i.resolveActivity(getPackageManager()) == null) return false;
+        open(i);
+        return true;
+    }
+
     private Intent systemIntent(String standardAction) {
         return SystemSettings.intent(this, standardAction);
     }
