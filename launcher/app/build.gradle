@@ -13,8 +13,8 @@ android {
         applicationId providers.gradleProperty('launcherApplicationId').getOrElse('com.gathin.tvhome')
         minSdk 26
         targetSdk 34
-        versionCode 15
-        versionName '3.6'
+        versionCode 16
+        versionName '3.6.1-meiryo'
     }
 
     buildTypes {
@@ -23,8 +23,8 @@ android {
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            // Sideloaded over ADB, never published: sign with the debug key so it installs over a debug build.
-            signingConfig signingConfigs.debug
+            // meiryo: unsigned from CI; signed locally with the launcher keystore so
+            // later builds install over earlier ones.
         }
     }
 
