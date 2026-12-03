@@ -2762,7 +2762,9 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
 
     private void updateClockVisibility() {
         boolean valid = System.currentTimeMillis() >= TIME_VALID_AFTER_MS;
-        clockBlock.setVisibility(valid ? View.VISIBLE : View.INVISIBLE);
+        // meiryo: header block (greeting + clock + date) removed at the owner's
+        // request — the big clock wrapped onto two lines on his projector.
+        clockBlock.setVisibility(View.GONE);
         handler.removeCallbacks(clockCheck);
         if (valid) {
             updateGreeting();
