@@ -367,10 +367,17 @@
 
                 <TextView
                     android:id="@+id/btnLibraryTop"
-                    style="@style/TopButtonIcon"
+                    style="@style/TopButton"
                     android:visibility="gone"
-                    android:contentDescription="@string/app_library"
+                    android:text="@string/library_button_label"
                     android:drawableStart="@drawable/ic_apps_pill"
+                    android:nextFocusDown="@+id/grid" />
+
+                <TextView
+                    android:id="@+id/btnCast"
+                    style="@style/TopButton"
+                    android:text="@string/cast_button"
+                    android:drawableStart="@drawable/ic_cast"
                     android:nextFocusDown="@+id/grid" />
 
                 <TextView
